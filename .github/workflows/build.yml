@@ -120,7 +120,7 @@ jobs:
           [ -f /tmp/test.txt ] && cp /tmp/test.txt dist/TEST.txt || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/DIAG.txt dist/ANALYZE.txt dist/TEST.txt 2>/dev/null || true
+          git add dist/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "ci: diagnostics [skip ci]" >/dev/null
             git push origin "HEAD:${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
