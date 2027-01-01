@@ -43,21 +43,6 @@ jobs:
           yes | "$SDKM" --sdk_root="$ANDROID_SDK_ROOT" --licenses >/dev/null 2>&1 || true
           "$SDKM" --sdk_root="$ANDROID_SDK_ROOT" "platforms;android-34" "build-tools;34.0.0" "platform-tools" 2>&1 | tee -a /tmp/diag.txt
 
-      - name: Publish SDK diagnostics (temporary)
-        if: always()
-        run: |
-          if [ -f /tmp/diag.txt ]; then
-            mkdir -p dist
-            cp /tmp/diag.txt dist/DIAG.txt
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add dist/DIAG.txt
-            if ! git diff --cached --quiet; then
-              git commit -m "ci: sdk diagnostics [skip ci]" >/dev/null
-              git push origin "HEAD:${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
-            fi
-          fi
-
       - name: Generate Gradle wrapper (from this Flutter version)
         run: |
           if [ ! -f android/gradlew ]; then
@@ -77,10 +62,14 @@ jobs:
         run: flutter pub get
 
       - name: Analyze
-        run: flutter analyze
+        run: |
+          set -o pipefail
+          flutter analyze 2>&1 | tee /tmp/analyze.txt
 
       - name: Unit tests
-        run: flutter test
+        run: |
+          set -o pipefail
+          flutter test 2>&1 | tee /tmp/test.txt
 
       - name: Build debug APK (arm64)
         run: flutter build apk --debug --target-platform android-arm64
@@ -120,6 +109,21 @@ jobs:
           else
             git commit -m "build: verified DarkGPT APK [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Publish CI diagnostics (temporary)
+        if: always()
+        run: |
+          mkdir -p dist
+          [ -f /tmp/diag.txt ] && cp /tmp/diag.txt dist/DIAG.txt || true
+          [ -f /tmp/analyze.txt ] && cp /tmp/analyze.txt dist/ANALYZE.txt || true
+          [ -f /tmp/test.txt ] && cp /tmp/test.txt dist/TEST.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/DIAG.txt dist/ANALYZE.txt dist/TEST.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: diagnostics [skip ci]" >/dev/null
+            git push origin "HEAD:${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
           fi
 
       - uses: actions/upload-artifact@v4
