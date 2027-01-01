@@ -1,19 +1,108 @@
 name: Build APK
+
 on:
   push:
     branches: [arena/b792e31a-dark-gpt-new]
+    paths-ignore:
+      - 'dist/**'
   workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
-  probe:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Probe environment
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter 3.24.5
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+          cache: true
+
+      - name: Set up Android SDK 34
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
         run: |
-          echo "probe ok $(date -u)" > probe.txt
-          java -version 2>&1 | head -2 || true
-          curl -sSI --max-time 20 https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json | head -3 || true
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+
+      - name: Generate Gradle wrapper (from this Flutter version)
+        run: |
+          if [ ! -f android/gradlew ]; then
+            cd /tmp
+            flutter create --platforms=android --project-name wrapgen wrapgen >/dev/null
+            cp wrapgen/android/gradlew wrapgen/android/gradlew.bat "$GITHUB_WORKSPACE/android/"
+            cp wrapgen/android/gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/android/gradle/wrapper/"
+            chmod +x "$GITHUB_WORKSPACE/android/gradlew"
+            cd "$GITHUB_WORKSPACE"
+          fi
+          ls -la android/gradlew android/gradle/wrapper/
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Unit tests
+        run: flutter test
+
+      - name: Build debug APK (arm64)
+        run: flutter build apk --debug --target-platform android-arm64
+
+      - name: Verify APK (package / label / icon)
+        run: |
+          set -e
+          APK=$(find build/app/outputs -name '*.apk' | head -n1)
+          echo "APK=$APK"
+          ls -la "$APK"
+          AAPT=$(find "$ANDROID_SDK_ROOT/build-tools" -name aapt2 | sort | tail -n1)
+          echo "aapt2=$AAPT"
+          "$AAPT" dump badging "$APK" | tee badging.txt
+          grep -q "package: name='com.darkgpt.app'" badging.txt
+          grep -q "application-label:'DarkGPT'" badging.txt
+          grep -q "application-icon" badging.txt
+          echo "APK verification passed"
+
+      - name: Publish APK back to repo (dist/)
+        run: |
+          set -e
+          mkdir -p dist
+          APK=$(find build/app/outputs -name '*.apk' | head -n1)
+          cp "$APK" dist/DarkGPT.apk
+          {
+            echo "DarkGPT APK build info"
+            echo "commit: $GITHUB_SHA"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            flutter --version | head -n2
+            head -n 20 badging.txt
+          } > dist/BUILD_INFO.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/DarkGPT.apk dist/BUILD_INFO.txt
+          if git diff --cached --quiet; then
+            echo "APK unchanged; nothing to commit"
+          else
+            git commit -m "build: verified DarkGPT APK [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
-          name: probe
-          path: probe.txt
+          name: DarkGPT-apk
+          path: dist/DarkGPT.apk

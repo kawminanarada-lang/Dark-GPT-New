@@ -1,0 +1,5 @@
+# Default analyzer (no extra lint package — keeps `flutter analyze` clean
+# and avoids extra pub dependencies).
+analyzer:
+  language:
+    strict-casts: true
