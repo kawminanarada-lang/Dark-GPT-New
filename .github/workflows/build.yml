@@ -71,8 +71,8 @@ jobs:
           set -o pipefail
           flutter test 2>&1 | tee /tmp/test.txt
 
-      - name: Build debug APK (arm64)
-        run: flutter build apk --debug --target-platform android-arm64
+      - name: Build release APK (arm64, debug-signed so it is installable)
+        run: flutter build apk --release --target-platform android-arm64
 
       - name: Verify APK (package / label / icon)
         run: |
