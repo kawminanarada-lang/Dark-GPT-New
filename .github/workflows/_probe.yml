@@ -1,0 +1,17 @@
+name: Probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check connectivity
+        run: |
+          echo "probe ok" > probe.txt
+          curl -sSI https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json | head -3
+          java -version 2>&1 | head -2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe.txt
