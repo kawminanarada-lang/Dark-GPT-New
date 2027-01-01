@@ -1,0 +1,19 @@
+name: Build APK
+on:
+  push:
+    branches: [arena/b792e31a-dark-gpt-new]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe environment
+        run: |
+          echo "probe ok $(date -u)" > probe.txt
+          java -version 2>&1 | head -2 || true
+          curl -sSI --max-time 20 https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json | head -3 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe.txt
