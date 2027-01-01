@@ -21,7 +21,7 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _busy = false;
   final List<String> _steps = [];
   String _currentStep = '';
-  dynamic _cancelToken; // CancelToken from brain_chat_service (avoid cycle import churn)
+  CancelToken? _cancelToken;
 
   BrainMode _mode = BrainMode.auto;
   AnalysisDepth _depth = AnalysisDepth.standard;
