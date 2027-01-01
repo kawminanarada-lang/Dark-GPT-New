@@ -1,13 +1,2 @@
 Analyzing Dark-GPT-New...                                       
-
-  error • The argument type 'dynamic' can't be assigned to the parameter type 'Set<String>'.  • lib/core/analyzer.dart:152:57 • argument_type_not_assignable
-  error • The argument type 'dynamic' can't be assigned to the parameter type 'Iterable<String>'.  • lib/core/analyzer.dart:180:24 • argument_type_not_assignable
-  error • Undefined name 'InputDec' • lib/ui/screens/chat_screen.dart:475:29 • undefined_identifier
-  error • Expected to find ',' • lib/ui/screens/chat_screen.dart:475:42 • expected_token
-  error • The named parameter 'hintText' isn't defined • lib/ui/screens/chat_screen.dart:475:42 • undefined_named_parameter
-  error • The named parameter 'suffixIcon' isn't defined • lib/ui/screens/chat_screen.dart:476:19 • undefined_named_parameter
-  error • The named parameter 'onChanged' isn't defined • lib/ui/screens/chat_screen.dart:483:17 • undefined_named_parameter
-  error • Expected an identifier • lib/ui/screens/chat_screen.dart:485:13 • missing_identifier
-  error • Expected to find ']' • lib/ui/screens/chat_screen.dart:485:13 • expected_token
-
-9 issues found. (ran in 8.6s)
+No issues found! (ran in 11.5s)
