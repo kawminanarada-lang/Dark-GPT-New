@@ -91,24 +91,31 @@ jobs:
       - name: Publish APK back to repo (dist/)
         run: |
           set -e
+          echo "publish: start" >> /tmp/publish.txt
           mkdir -p dist
           APK=$(find build/app/outputs -name '*.apk' | head -n1)
+          echo "publish: apk=$APK" >> /tmp/publish.txt
           cp "$APK" dist/DarkGPT.apk
+          echo "publish: copied $(stat -c%s dist/DarkGPT.apk) bytes" >> /tmp/publish.txt
+          flutter --version > /tmp/fv.txt 2>&1 || true
           {
             echo "DarkGPT APK build info"
             echo "commit: $GITHUB_SHA"
             echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            flutter --version | head -n2
+            head -n 2 /tmp/fv.txt
             head -n 20 badging.txt
           } > dist/BUILD_INFO.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/DarkGPT.apk dist/BUILD_INFO.txt
+          echo "publish: staged" >> /tmp/publish.txt
           if git diff --cached --quiet; then
-            echo "APK unchanged; nothing to commit"
+            echo "APK unchanged; nothing to commit" >> /tmp/publish.txt
           else
-            git commit -m "build: verified DarkGPT APK [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            git commit -m "build: verified DarkGPT APK [skip ci]" >> /tmp/publish.txt 2>&1
+            echo "publish: committed, pushing" >> /tmp/publish.txt
+            git push origin "HEAD:${GITHUB_REF_NAME}" >> /tmp/publish.txt 2>&1
+            echo "publish: pushed ok" >> /tmp/publish.txt
           fi
 
       - name: Publish CI diagnostics (temporary)
@@ -118,6 +125,7 @@ jobs:
           [ -f /tmp/diag.txt ] && cp /tmp/diag.txt dist/DIAG.txt || true
           [ -f /tmp/analyze.txt ] && cp /tmp/analyze.txt dist/ANALYZE.txt || true
           [ -f /tmp/test.txt ] && cp /tmp/test.txt dist/TEST.txt || true
+          [ -f /tmp/publish.txt ] && cp /tmp/publish.txt dist/PUBLISH.txt || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dist/ 2>/dev/null || true
