@@ -30,13 +30,13 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Set up Android SDK 34
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
+      - name: Install SDK packages (runner ships Android SDK)
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_SDK_ROOT" || true
+          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses >/dev/null 2>&1 || true
+          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Generate Gradle wrapper (from this Flutter version)
         run: |
