@@ -1,0 +1,12 @@
+publish: start
+publish: apk=build/app/outputs/apk/release/app-release.apk
+publish: copied 18454465 bytes
+publish: staged
+[arena/b792e31a-dark-gpt-new 85ca70e] build: verified DarkGPT APK [skip ci]
+ 2 files changed, 25 insertions(+)
+ create mode 100644 dist/BUILD_INFO.txt
+ create mode 100644 dist/DarkGPT.apk
+publish: committed, pushing
+To https://github.com/kawminanarada-lang/Dark-GPT-New
+   6da8b2e..85ca70e  HEAD -> arena/b792e31a-dark-gpt-new
+publish: pushed ok

@@ -1,71 +1,24 @@
 
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: OpenAI-compatible adapter parses chat/completions reply
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: OpenAI-compatible adapter listModels parses data[].id
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: OpenAI-compatible adapter HTTP errors are sanitized (no key/token leakage)
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: Gemini adapter parses generateContent reply and uses header key (no key in URL)
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: error sanitizer strips key-shaped tokens, auth headers, URL queries; truncates
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser precedence: multiplication before addition
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser parentheses override precedence
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser division and modulo
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser power, right associative
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser unary minus and decimals
-✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: OpenAI-compatible adapter parses chat/completions reply
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser safe functions and constants
-✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: OpenAI-compatible adapter listModels parses data[].id
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser division by zero is rejected
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser unknown names and code-like input are rejected
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser malformed expressions are rejected
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser findExpression extracts arithmetic from a question
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/calculator_test.dart: Calculator safe parser format trims integers and trailing zeros
-::group::❌ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: OpenAI-compatible adapter HTTP errors are sanitized (no key/token leakage) (failed)
-FormatException: Invalid group (?i)authorization\s*:\s*\S+(\s+\S+)?
-dart:core                                                                  new RegExp
-package:darkgpt/core/error_sanitizer.dart 9:28                             _authHeader
-package:darkgpt/core/error_sanitizer.dart                                  _authHeader
-package:darkgpt/core/error_sanitizer.dart 14:20                            sanitizeErrorText
-package:darkgpt/services/providers/openai_compatible_provider.dart 118:31  OpenAiCompatibleProvider.ask
-::endgroup::
-✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: Gemini adapter parses generateContent reply and uses header key (no key in URL)
-::group::❌ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/provider_adapters_test.dart: error sanitizer strips key-shaped tokens, auth headers, URL queries; truncates (failed)
-FormatException: Invalid group (?i)authorization\s*:\s*\S+(\s+\S+)?
-dart:core                                        new RegExp
-package:darkgpt/core/error_sanitizer.dart 9:28   _authHeader
-package:darkgpt/core/error_sanitizer.dart        _authHeader
-package:darkgpt/core/error_sanitizer.dart 14:20  sanitizeErrorText
-test/provider_adapters_test.dart 124:19          main.<fn>.<fn>
-::endgroup::
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance asks all selected modules in parallel
-::group::❌ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance one dead provider does not crash the pipeline (failed)
-FormatException: Invalid group (?i)authorization\s*:\s*\S+(\s+\S+)?
-dart:core                                        new RegExp
-package:darkgpt/core/error_sanitizer.dart 9:28   _authHeader
-package:darkgpt/core/error_sanitizer.dart        _authHeader
-package:darkgpt/core/error_sanitizer.dart 14:20  sanitizeErrorText
-package:darkgpt/core/orchestrator.dart 138:18    BrainOrchestrator.run.<fn>
-::endgroup::
-::group::❌ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance per-provider timeout is tolerated (failed)
-FormatException: Invalid group (?i)authorization\s*:\s*\S+(\s+\S+)?
-dart:core                                        new RegExp
-package:darkgpt/core/error_sanitizer.dart 9:28   _authHeader
-package:darkgpt/core/error_sanitizer.dart        _authHeader
-package:darkgpt/core/error_sanitizer.dart 14:20  sanitizeErrorText
-package:darkgpt/core/orchestrator.dart 138:18    BrainOrchestrator.run.<fn>
-::endgroup::
-::group::❌ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance throws a clear BrainException when every module fails (failed)
-Expected: throws <Instance of 'BrainException'>
-  Actual: <Closure: () => Future<BrainResult>>
-   Which: threw FormatException:<FormatException: Invalid group (?i)authorization\s*:\s*\S+(\s+\S+)?>
-          stack dart:core                                           new RegExp
-                package:darkgpt/core/error_sanitizer.dart 9:28      _authHeader
-                package:darkgpt/core/error_sanitizer.dart           _authHeader
-                package:darkgpt/core/error_sanitizer.dart 14:20     sanitizeErrorText
-                package:darkgpt/core/orchestrator.dart 138:18       BrainOrchestrator.run.<fn>
-                ===== asynchronous gap ===========================
-                package:matcher                                     expect
-                package:flutter_test/src/widget_tester.dart 480:18  expect
-                test/brain_orchestrator_test.dart 108:7             main.<fn>.<fn>
-                
-          which is not an instance of 'BrainException'
-
-package:matcher                                     expect
-package:flutter_test/src/widget_tester.dart 480:18  expect
-test/brain_orchestrator_test.dart 108:7             main.<fn>.<fn>
-::endgroup::
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance one dead provider does not crash the pipeline
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance per-provider timeout is tolerated
+✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: BrainOrchestrator parallel ask + failure tolerance throws a clear BrainException when every module fails
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: Rule #1 — mandatory Brain gateway new module auto-joins from the next question
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: Rule #1 — mandatory Brain gateway disabled modules are skipped
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: Rule #1 — mandatory Brain gateway MANUAL subset still goes through the Brain and is synthesized, not copied
@@ -77,4 +30,4 @@ test/brain_orchestrator_test.dart 108:7             main.<fn>.<fn>
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: Demo Mode mocks demo answers are clearly labelled as demo
 ✅ /home/runner/work/Dark-GPT-New/Dark-GPT-New/test/brain_orchestrator_test.dart: Demo Mode mocks full demo pipeline produces a labelled fallback answer
 
-::error::25 tests passed, 5 failed.
+🎉 30 tests passed.

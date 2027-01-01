@@ -1,2 +1,2 @@
 Analyzing Dark-GPT-New...                                       
-No issues found! (ran in 11.5s)
+No issues found! (ran in 7.0s)
