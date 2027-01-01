@@ -2,42 +2,12 @@ Analyzing Dark-GPT-New...
 
   error • The argument type 'dynamic' can't be assigned to the parameter type 'Set<String>'.  • lib/core/analyzer.dart:152:57 • argument_type_not_assignable
   error • The argument type 'dynamic' can't be assigned to the parameter type 'Iterable<String>'.  • lib/core/analyzer.dart:180:24 • argument_type_not_assignable
-  error • Undefined class 'AskInput' • lib/core/prompts.dart:23:3 • undefined_class
-  error • The method 'AskInput' isn't defined for the type 'SynthesisPromptBuilder' • lib/core/prompts.dart:51:12 • undefined_method
-  error • Undefined class 'AskInput' • lib/core/prompts.dart:59:3 • undefined_class
-  error • The method 'AskInput' isn't defined for the type 'SynthesisPromptBuilder' • lib/core/prompts.dart:110:12 • undefined_method
-warning • Unused import: 'provider_catalog.dart' • lib/data/models.dart:3:8 • unused_import
-  error • Undefined class 'ProviderConfig' • lib/services/brain_chat_service.dart:39:28 • undefined_class
-warning • The member 'notifyListeners' can only be used within 'package:flutter/src/foundation/change_notifier.dart' or a test • lib/services/brain_chat_service.dart:261:11 • invalid_use_of_visible_for_testing_member
-warning • The member 'notifyListeners' can only be used within instance members of subclasses of 'package:flutter/src/foundation/change_notifier.dart' • lib/services/brain_chat_service.dart:261:11 • invalid_use_of_protected_member
-  error • The await expression can only be used in an async function • lib/services/providers/gemini_provider.dart:86:31 • await_in_wrong_context
-  error • The await expression can only be used in an async function • lib/services/providers/gemini_provider.dart:124:61 • await_in_wrong_context
-  error • The await expression can only be used in an async function • lib/services/providers/openai_compatible_provider.dart:87:24 • await_in_wrong_context
-  error • The await expression can only be used in an async function • lib/services/providers/openai_compatible_provider.dart:137:56 • await_in_wrong_context
-  error • Missing concrete implementation of 'State.build' • lib/ui/screens/chat_screen.dart:18:7 • non_abstract_class_inherits_abstract_member
-  error • The method 'CancelToken' isn't defined for the type '_ChatScreenState' • lib/ui/screens/chat_screen.dart:81:19 • undefined_method
-   info • The declaration '_makeToken' isn't referenced • lib/ui/screens/chat_screen.dart:129:11 • unused_element
-warning • The value of the local variable 'sed' isn't used • lib/ui/screens/chat_screen.dart:143:11 • unused_local_variable
-  error • Expected to find ';' • lib/ui/screens/chat_screen.dart:143:11 • expected_token
-  error • Expected an identifier • lib/ui/screens/chat_screen.dart:143:14 • missing_identifier
-  error • Function expressions can't be named • lib/ui/screens/chat_screen.dart:143:16 • named_function_expression
-  error • Expected to find ';' • lib/ui/screens/chat_screen.dart:165:3 • expected_token
-   info • The declaration 'build' isn't referenced • lib/ui/screens/chat_screen.dart:197:10 • unused_element
-  error • Local variable '_showConversations' can't be referenced before it is declared • lib/ui/screens/chat_screen.dart:224:43 • referenced_before_declaration
-  error • Local variable '_modeBar' can't be referenced before it is declared • lib/ui/screens/chat_screen.dart:255:15 • referenced_before_declaration
-  error • Local variable '_bubble' can't be referenced before it is declared • lib/ui/screens/chat_screen.dart:276:29 • referenced_before_declaration
-  error • Local variable '_processingBar' can't be referenced before it is declared • lib/ui/screens/chat_screen.dart:279:26 • referenced_before_declaration
-  error • Local variable '_inputBar' can't be referenced before it is declared • lib/ui/screens/chat_screen.dart:280:15 • referenced_before_declaration
-  error • Local variable '_manualPanel' can't be referenced before it is declared • lib/ui/screens/chat_screen.dart:314:42 • referenced_before_declaration
-  error • Undefined name 'InputDec' • lib/ui/screens/chat_screen.dart:482:29 • undefined_identifier
-  error • Expected to find ',' • lib/ui/screens/chat_screen.dart:482:42 • expected_token
-  error • The named parameter 'hintText' isn't defined • lib/ui/screens/chat_screen.dart:482:42 • undefined_named_parameter
-  error • The named parameter 'suffixIcon' isn't defined • lib/ui/screens/chat_screen.dart:483:19 • undefined_named_parameter
-  error • The named parameter 'onChanged' isn't defined • lib/ui/screens/chat_screen.dart:490:17 • undefined_named_parameter
-  error • Expected an identifier • lib/ui/screens/chat_screen.dart:492:13 • missing_identifier
-  error • Expected to find ']' • lib/ui/screens/chat_screen.dart:492:13 • expected_token
-  error • '_cancelTokenImpl' must have a method body because '_ChatScreenState' isn't abstract • lib/ui/screens/chat_screen.dart:679:1 • concrete_class_with_abstract_member
-warning • The value of the local variable 'lang' isn't used • lib/ui/screens/rules_screen.dart:18:11 • unused_local_variable
-  error • The function 'DialogThemeData' isn't defined • lib/ui/theme.dart:81:18 • undefined_function
+  error • Undefined name 'InputDec' • lib/ui/screens/chat_screen.dart:475:29 • undefined_identifier
+  error • Expected to find ',' • lib/ui/screens/chat_screen.dart:475:42 • expected_token
+  error • The named parameter 'hintText' isn't defined • lib/ui/screens/chat_screen.dart:475:42 • undefined_named_parameter
+  error • The named parameter 'suffixIcon' isn't defined • lib/ui/screens/chat_screen.dart:476:19 • undefined_named_parameter
+  error • The named parameter 'onChanged' isn't defined • lib/ui/screens/chat_screen.dart:483:17 • undefined_named_parameter
+  error • Expected an identifier • lib/ui/screens/chat_screen.dart:485:13 • missing_identifier
+  error • Expected to find ']' • lib/ui/screens/chat_screen.dart:485:13 • expected_token
 
-39 issues found. (ran in 9.0s)
+9 issues found. (ran in 8.6s)
