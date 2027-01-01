@@ -105,8 +105,8 @@ class HeuristicAnalyzer {
     for (var i = 0; i < ok.length; i++) {
       for (var j = i + 1; j < ok.length; j++) {
         final a = ok[i], b = ok[j];
-        for (var x = 0; x < (sents[a.providerId] ?? []).length; x++) {
-          for (var y = 0; y < (sents[b.providerId] ?? []).length; y++) {
+        for (var x = 0; x < (sents[a.providerId] ?? const <String>[]).length; x++) {
+          for (var y = 0; y < (sents[b.providerId] ?? const <String>[]).length; y++) {
             final ta = toks[a.providerId]![x];
             final tb = toks[b.providerId]![y];
             final sim = jaccard(ta, tb);
@@ -143,12 +143,12 @@ class HeuristicAnalyzer {
 
     // Unique useful points: no close match in any other answer.
     for (final a in ok) {
-      final ss = sents[a.providerId] ?? [];
+      final ss = sents[a.providerId] ?? const <String>[];
       for (var x = 0; x < ss.length; x++) {
         var maxSim = 0.0;
         for (final other in ok) {
           if (other.providerId == a.providerId) continue;
-          for (final ot in toks[other.providerId] ?? []) {
+          for (final ot in toks[other.providerId] ?? const <Set<String>>[]) {
             final sim = jaccard(toks[a.providerId]![x], ot);
             if (sim > maxSim) maxSim = sim;
           }
@@ -161,7 +161,7 @@ class HeuristicAnalyzer {
 
     // Uncertainties: hedged claims + unresolved contradictions.
     for (final a in ok) {
-      for (var x = 0; x < (sents[a.providerId] ?? []).length; x++) {
+      for (var x = 0; x < (sents[a.providerId] ?? const <String>[]).length; x++) {
         final t = toks[a.providerId]![x];
         if (t.any((w) => _hedges.contains(w))) {
           uncertainties.add('${a.providerName} hedges: "${sents[a.providerId]![x]}"');
@@ -176,7 +176,7 @@ class HeuristicAnalyzer {
     final qTokens = tokensOf(question);
     final covered = <String>{};
     for (final a in ok) {
-      for (final t in toks[a.providerId] ?? []) {
+      for (final t in toks[a.providerId] ?? const <Set<String>>[]) {
         covered.addAll(t);
       }
     }
@@ -188,7 +188,7 @@ class HeuristicAnalyzer {
     // contradiction involvement. Length alone earns nothing.
     final reliability = <ReliabilityScore>[];
     for (final a in ok) {
-      final ss = sents[a.providerId] ?? [];
+      final ss = sents[a.providerId] ?? const <String>[];
       final agreed = (agreedSentenceIdx[a.providerId] ?? {}).length;
       final agreedShare = ss.isEmpty ? 0.0 : agreed / ss.length;
       final uniqCount = uniquePoints.where((u) => u.startsWith('${a.providerName}:')).length;

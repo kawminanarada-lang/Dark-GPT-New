@@ -472,7 +472,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 maxLines: 5,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _send(),
-                decoration: InputDec     hintText: _tr('type_question'),
+                decoration: InputDecoration(
+                  hintText: _tr('type_question'),
                   suffixIcon: _input.text.isEmpty
                       ? null
                       : IconButton(
