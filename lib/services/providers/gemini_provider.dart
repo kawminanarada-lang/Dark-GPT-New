@@ -82,8 +82,9 @@ class GeminiProvider extends AiProvider {
           ]
         };
       }
+      final headers = await _headers();
       final res = await _withClient((c) => c
-          .post(url, headers: await _headers(), body: jsonEncode(body))
+          .post(url, headers: headers, body: jsonEncode(body))
           .timeout(const Duration(seconds: 60)));
       if (res.statusCode < 200 || res.statusCode >= 300) throw _httpError(res);
       final decoded = jsonDecode(res.body) as Map<String, dynamic>;
@@ -120,8 +121,9 @@ class GeminiProvider extends AiProvider {
   @override
   Future<List<String>> listModels() async {
     try {
+      final headers = await _headers();
       final res = await _withClient(
-          (c) => c.get(Uri.parse('$_base/models'), headers: await _headers())
+          (c) => c.get(Uri.parse('$_base/models'), headers: headers)
               .timeout(const Duration(seconds: 30)));
       if (res.statusCode < 200 || res.statusCode >= 300) throw _httpError(res);
       final decoded = jsonDecode(res.body) as Map<String, dynamic>;

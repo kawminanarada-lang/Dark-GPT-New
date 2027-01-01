@@ -5,6 +5,7 @@ import '../core/provider.dart';
 import '../core/registry.dart';
 import '../core/rules.dart';
 import '../data/models.dart';
+import '../data/provider_catalog.dart';
 import 'app_store.dart';
 import 'providers/gemini_provider.dart';
 import 'providers/openai_compatible_provider.dart';
@@ -258,7 +259,7 @@ class BrainChatService {
     while (conv.messages.isNotEmpty && conv.messages.last.role == 'assistant') {
       conv.messages.removeLast();
     }
-    store.notifyListeners();
+    store.touch();
     return ask(
       conversationId: conversationId,
       question: conv.lastQuestion,

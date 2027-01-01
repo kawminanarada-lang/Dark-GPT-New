@@ -82,9 +82,10 @@ class OpenAiCompatibleProvider extends AiProvider {
         messages.add({'role': h['role'] ?? 'user', 'content': h['content'] ?? ''});
       }
       messages.add({'role': 'user', 'content': input.userPrompt});
+      final headers = await _headers();
       final res = await _withClient((c) => c
           .post(Uri.parse(_chatUrl),
-              headers: await _headers(),
+              headers: headers,
               body: jsonEncode({
                 'model': model,
                 'messages': messages,
@@ -133,8 +134,9 @@ class OpenAiCompatibleProvider extends AiProvider {
   @override
   Future<List<String>> listModels() async {
     try {
+      final headers = await _headers();
       final res = await _withClient(
-          (c) => c.get(Uri.parse(_modelsUrl), headers: await _headers())
+          (c) => c.get(Uri.parse(_modelsUrl), headers: headers)
               .timeout(const Duration(seconds: 30)));
       if (res.statusCode < 200 || res.statusCode >= 300) throw _httpError(res);
       final decoded = jsonDecode(res.body) as Map<String, dynamic>;

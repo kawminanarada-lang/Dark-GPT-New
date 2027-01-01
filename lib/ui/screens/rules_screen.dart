@@ -15,7 +15,6 @@ class RulesScreen extends StatelessWidget {
   Future<void> _edit(BuildContext context, OwnerRule? existing) async {
     final services = context.services;
     final store = services.store;
-    final lang = store.settings.language;
     final textCtrl = TextEditingController(text: existing?.text ?? '');
     final prioCtrl =
         TextEditingController(text: (existing?.priority ?? 10).toString());

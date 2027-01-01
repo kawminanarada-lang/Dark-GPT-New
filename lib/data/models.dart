@@ -1,6 +1,5 @@
 import '../core/brain_models.dart';
 import '../core/rules.dart';
-import 'provider_catalog.dart';
 
 String newId(String prefix) =>
     '${prefix}_${DateTime.now().microsecondsSinceEpoch}_${DateTime.now().hashCode.abs() % 100000}';

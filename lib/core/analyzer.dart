@@ -54,8 +54,8 @@ class HeuristicAnalyzer {
     return union == 0 ? 0 : inter / union;
   }
 
-  bool _hasNegation(Set<String> t) => t.any(_negations.contains) ||
-      _negations.any(t.contains);
+  bool _hasNegation(Set<String> t) =>
+      t.any((w) => _negations.contains(w)) || _negations.any(t.contains);
 
   bool _antonymClash(Set<String> a, Set<String> b) {
     for (final pair in _antonyms) {
@@ -163,7 +163,7 @@ class HeuristicAnalyzer {
     for (final a in ok) {
       for (var x = 0; x < (sents[a.providerId] ?? []).length; x++) {
         final t = toks[a.providerId]![x];
-        if (t.any(_hedges.contains)) {
+        if (t.any((w) => _hedges.contains(w))) {
           uncertainties.add('${a.providerName} hedges: "${sents[a.providerId]![x]}"');
         }
       }

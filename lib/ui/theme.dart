@@ -78,7 +78,7 @@ ThemeData buildDarkTheme(Color accent) {
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
-    dialogTheme: DialogThemeData(
+    dialogTheme: DialogTheme(
       backgroundColor: const Color(0xFF14141C),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),

@@ -116,6 +116,9 @@ class AppStore extends ChangeNotifier {
     }
   }
 
+  /// Public repaint trigger for callers outside the store.
+  void touch() => notifyListeners();
+
   Future<void> save() async {
     notifyListeners();
     await persist();

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/brain_models.dart';
 import '../../data/models.dart';
-import '../app.dart';
+import '../../services/brain_chat_service.dart';import '../app.dart';
 import '../strings.dart';
 import '../widgets/common.dart';
 import 'brain_activity_screen.dart';
@@ -126,11 +126,6 @@ class _ChatScreenState extends State<ChatScreen> {
     }
   }
 
-  dynamic _makeToken() {
-    // Construct via the service's CancelToken class.
-    return _tokenFactory();
-  }
-
   void _send() {
     final text = _input.text;
     if (text.trim().isEmpty) return;
@@ -139,8 +134,6 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Future<void> _regenerate() async {
-    if (_busy) return;
-    final sed> _regenerate() async {
     if (_busy) return;
     final services = context.services;
     final store = services.store;
@@ -666,15 +659,3 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 }
 
-/// Factory indirection for CancelToken (kept tiny for analyzer cleanliness).
-dynamic _tokenFactory() {
-  // ignore: avoid_dynamic_calls
-  return _createCancelToken();
-}
-
-dynamic _createCancelToken() {
-  // Resolved lazily through brain_chat_service import below.
-  return _cancelTokenImpl();
-}
-_cancelTokenImpl();
-}

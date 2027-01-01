@@ -1,4 +1,5 @@
 import 'brain_models.dart';
+import 'provider.dart';
 import 'personality.dart';
 
 /// Builds the prompts that (a) ask each module the question and
