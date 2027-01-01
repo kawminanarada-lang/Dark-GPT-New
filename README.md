@@ -46,6 +46,7 @@ Brain pipeline. Demo answers are never presented as real AI answers.
 | Area | Status |
 |---|---|
 | Brain core (orchestrator/analyzer/prompts/fallback) | ✅ Implemented + unit tests |
+| CI (analyze + 30 unit tests + APK build + aapt2 verify) | ✅ Green on GitHub Actions |
 | Provider adapters (6) + Models screen + secure key storage | ✅ Implemented |
 | Chat (AUTO/MANUAL, history, edit/resend, regenerate, export, cancel) | ✅ Implemented |
 | Brain Activity, Rules, Customize, Memory, Library | ✅ Implemented |
@@ -64,8 +65,9 @@ Requirements: Flutter 3.24.5, JDK 17, Android SDK 34.
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --debug --target-platform android-arm64
-# verified APK: build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+flutter build apk --release --target-platform android-arm64
+# release APK signed with the debug key (installable; replace with your
+# own keystore for store releases): build/app/outputs/flutter-apk/app-release.apk
 ```
 
 > In this development sandbox the Google/Gradle/pub.dev hosts are not

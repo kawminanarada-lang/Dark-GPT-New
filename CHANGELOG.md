@@ -21,8 +21,10 @@
   prompt hard rules, Rule #1 gateway (auto-join, disabled skipped, MANUAL
   subset via Brain, synthesis ≠ copy), calculator safety, adapter parsing
   and error sanitization.
-- CI: GitHub Actions builds and verifies the APK (aapt2 badging:
-  package/label/icon) and publishes it to `dist/DarkGPT.apk`.
+- CI: GitHub Actions builds and verifies the release APK (aapt2 badging:
+  package/label/icon) and publishes it to `dist/DarkGPT.apk`
+  (release build signed with the debug key so it installs anywhere;
+  attach your own keystore for store releases).
 
 ### Known limitations
 - Schedules run only while the app is open (background notifications next version).
